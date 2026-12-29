@@ -232,14 +232,14 @@ examples/
   demo.sml       Rule 30 / Rule 90 / Life walkthrough
 test/
   harness.sml    shared assertion harness
-  test.sml       canonical Wolfram + Conway vectors (50 checks)
+  test.sml       canonical Wolfram + Conway vectors (92 checks)
   entry.sml / main.sml
 tools/polybuild  Poly/ML build wrapper
 ```
 
 ## Tests
 
-50 deterministic checks against canonical patterns:
+92 deterministic checks against canonical patterns:
 
 - **`rule`** transition table for Rule 30 (`0b00011110`) and Rule 90.
 - **Rule 30** triangle: the first nine rows from a single centre cell match the
@@ -249,7 +249,8 @@ tools/polybuild  Poly/ML build wrapper
 - **Life**: the `block` is a still life (unchanged after 1 and 10 steps); the
   `blinker` oscillates with **period 2** (gen1 vertical, gen2 == gen0); the
   `glider` returns to its shape **translated by (1,1) after 4 steps**;
-  populations are conserved; `gridToString` rendering.
+  populations are conserved; `gridToString` rendering; negative
+  sizes behave as 0.
 - The life-like `lifeLikeStep {birth=[3], survive=[2,3]}` reproduces `lifeStep`.
 
 Run `make all-tests` to verify identical output under both compilers.

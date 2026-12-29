@@ -33,7 +33,8 @@ sig
 
   type grid
 
-  (* `grid (rows, cols)`: an all-dead grid. *)
+  (* `grid (rows, cols)`: an all-dead grid. Here and in `fromCoords` a negative
+     size counts as 0. *)
   val grid : int * int -> grid
   (* Build a grid of the given size with the listed (row, col) cells live. *)
   val fromCoords : int * int -> (int * int) list -> grid

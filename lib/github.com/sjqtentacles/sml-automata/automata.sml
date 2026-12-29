@@ -70,12 +70,15 @@ struct
     if i < 0 orelse j < 0 orelse i >= r orelse j >= c then false
     else Vector.sub (cells, i * c + j)
 
-  fun grid (r, c) =
-    let val n = (if r < 0 then 0 else r) * (if c < 0 then 0 else c)
-    in { rows = r, cols = c, cells = Vector.tabulate (n, fn _ => false) } end
+  fun clampSize (r, c) = (Int.max (r, 0), Int.max (c, 0))
 
-  fun fromCoords (r, c) coords =
+  fun grid size =
+    let val (r, c) = clampSize size
+    in { rows = r, cols = c, cells = Vector.tabulate (r * c, fn _ => false) } end
+
+  fun fromCoords size coords =
     let
+      val (r, c) = clampSize size
       fun isLive (i, j) =
         List.exists (fn (a, b) => a = i andalso b = j) coords
       val cells =

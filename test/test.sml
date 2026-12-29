@@ -130,6 +130,26 @@ struct
                  (".....\n..#..\n..#..\n..#..\n.....\n",
                   A.gridToString (A.lifeStep A.blinker))
 
+      val () = section "Life: negative sizes count as 0"
+      fun checkEmpty name (r, c, str) g =
+        ( checkInt (name ^ " rows") (r, A.rows g)
+        ; checkInt (name ^ " cols") (c, A.cols g)
+        ; checkInt (name ^ " population") (0, A.population g)
+        ; checkCoords (name ^ " cells") ([], A.liveCells g)
+        ; checkString (name ^ " text") (str, A.gridToString g)
+        ; checkString (name ^ " text after a step") (str, A.gridToString (A.lifeStep g)) )
+        handle Size => check (name ^ " does not raise Size") false
+      val () = checkEmpty "grid (0,5)" (0, 5, "") (A.grid (0, 5))
+      val () = checkEmpty "grid (~1,5)" (0, 5, "") (A.grid (~1, 5))
+      val () = checkEmpty "grid (2,~1)" (2, 0, "\n\n") (A.grid (2, ~1))
+      val () = checkEmpty "grid (~2,~3)" (0, 0, "") (A.grid (~2, ~3))
+      fun checkFrom name expect size =
+        checkEmpty name expect (A.fromCoords size [(0, 0)])
+        handle Size => check (name ^ " can be built") false
+      val () = checkFrom "fromCoords (~1,5)" (0, 5, "") (~1, 5)
+      val () = checkFrom "fromCoords (2,~1)" (2, 0, "\n\n") (2, ~1)
+      val () = checkFrom "fromCoords (~2,~3)" (0, 0, "") (~2, ~3)
+
       val () = section "Bonus: life-like rule (B3/S23 == Conway)"
       val () = checkCoords "lifeLikeStep B3/S23 matches lifeStep on glider"
                  (A.liveCells (A.lifeStep A.glider),
